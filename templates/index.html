@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <title>Flask API</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google Fonts - Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e4e4e4;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #00d4ff;
+            font-weight: 500;
+            margin-bottom: 20px;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        div {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
+            color: #e4e4e4;
+            font-family: 'Kanit', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+        }
+
+        input::placeholder {
+            color: rgba(228, 228, 228, 0.5);
+        }
+
+        button {
+            background: linear-gradient(135deg, #00d4ff 0%, #0096c7 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Kanit', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #addBtn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        #addResult {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 3px solid #00d4ff;
+            border-radius: 5px;
+            color: #00d4ff;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 3px solid #00d4ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        li:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+
+        li button {
+            background: linear-gradient(135deg, #ff4757 0%, #e84118 100%);
+            padding: 8px 16px;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+            margin-left: auto;
+        }
+
+        li button:hover {
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+        }
+
+        /* Responsive สำหรับมือถือ */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            div {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+
+            input {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            li button {
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            div {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.3rem;
+            }
+
+            input, button {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>เพิ่มผู้ใช้ใหม่</h1>
+        <input id="name" placeholder="กรุณากรอก ชื่อ">
+        <input id="age" placeholder="กรุณากรอก อายุ" type="number">
+        <button id="addBtn">เพิ่มรายการ</button>
+        <p id="addResult"></p>
+    </div>
+
+    <div>
+        <h1>รายชื่อทั้งหมดที่ถูกบันทึกไว้</h1>    
+        <ul id="userList"></ul>
+    </div>
+
+    <script>
+        async function fetchUsers() {
+            const res = await fetch("/api/users");
+            const data = await res.json();
+            const list = document.getElementById("userList");
+            list.innerHTML = "";
+            data.forEach(u => {
+                const li = document.createElement("li");
+                li.textContent = `#${u.id} - ${u.name} (age: ${u.age}) `;
+                const delBtn = document.createElement("button");
+                delBtn.textContent = "ลบข้อมูล";
+                delBtn.addEventListener("click", async() => {
+                    await fetch(`/api/users/${u.id}`, {method: "DELETE"});
+                    fetchUsers();
+                });
+                list.appendChild(delBtn);
+                list.appendChild(li);
+            });
+        }
+
+        document.getElementById("addBtn").addEventListener("click", async() => {
+            const name = document.getElementById("name").value;
+            const age = parseInt(document.getElementById("age").value);
+            const res = await fetch("/api/users", { 
+                method: "POST", 
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({name, age})
+            });
+            const data = await res.json();
+            document.getElementById("addResult").textContent = JSON.stringify(data);
+            fetchUsers();
+        });
+
+        fetchUsers();
+    </script>
+</body>
+</html>
